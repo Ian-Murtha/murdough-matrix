@@ -37,8 +37,14 @@
 
     .app-header { flex-shrink: 0; padding: 1rem 1rem 0; }
     .app-title { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; text-align: center; margin-bottom: 0.75rem; }
-    .tabs { display: flex; gap: 3px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 4px; overflow-x: auto; }
-    .tab { flex: 1; min-width: 0; padding: 8px 2px; border: none; background: transparent; color: var(--muted); font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; border-radius: 6px; transition: background 0.15s, color 0.15s; white-space: nowrap; }
+    .tabs-wrap { position: relative; border-radius: var(--r-sm); }
+    .tabs-wrap::before, .tabs-wrap::after { content: ''; position: absolute; top: 1px; bottom: 1px; width: 22px; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 0.15s; }
+    .tabs-wrap::before { left: 1px; border-radius: var(--r-sm) 0 0 var(--r-sm); background: linear-gradient(to right, var(--surface), transparent); }
+    .tabs-wrap::after { right: 1px; border-radius: 0 var(--r-sm) var(--r-sm) 0; background: linear-gradient(to left, var(--surface), transparent); }
+    .tabs-wrap.fade-l::before, .tabs-wrap.fade-r::after { opacity: 1; }
+    .tabs { display: flex; gap: 3px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { flex: 1 0 auto; padding: 8px 12px; border: none; background: transparent; color: var(--muted); font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; cursor: pointer; border-radius: 6px; transition: background 0.15s, color 0.15s; white-space: nowrap; }
     .tab.active { background: var(--surface2); color: var(--text); }
     .tab-hidden { display: none !important; }
 
@@ -176,8 +182,8 @@
     .weather-cell { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 12px; text-align: center; }
     .weather-cell .w-val { font-family: var(--mono); font-size: 22px; font-weight: 500; color: var(--blue); }
     .weather-cell .w-lbl { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 3px; }
-    .precip-hours { display: flex; gap: 8px; margin-bottom: 1rem; }
-    .precip-hour { flex: 1; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 8px 4px; text-align: center; }
+    .precip-hours { display: flex; gap: 4px; margin-bottom: 1rem; }
+    .precip-hour { flex: 1; min-width: 0; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 8px 2px; text-align: center; }
     .precip-hour .ph-time { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-bottom: 4px; }
     .precip-hour .ph-val  { font-family: var(--mono); font-size: 14px; color: var(--blue); }
     .weather-updated { font-family: var(--mono); font-size: 10px; color: var(--muted); text-align: right; margin-bottom: 1rem; }
@@ -226,6 +232,27 @@
     .lb-btn { background: rgba(255,255,255,0.12); border: none; border-radius: 999px; padding: 8px 16px; color: #fff; font-family: var(--mono); font-size: 12px; text-decoration: none; cursor: pointer; }
     .lightbox-close { position: absolute; top: 1rem; right: 1rem; background: rgba(255,255,255,0.1); border: none; border-radius: 50%; width: 36px; height: 36px; color: #fff; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 
+    /* Dates tab */
+    .dates-input { width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r-sm); color: var(--text); font-family: var(--sans); font-size: 16px; padding: 10px 12px; outline: none; -webkit-appearance: none; appearance: none; color-scheme: dark; min-height: 44px; }
+    .dates-input:focus { border-color: var(--border2); }
+    textarea.dates-input { resize: vertical; min-height: 70px; }
+    .dates-check { display: flex; align-items: center; gap: 10px; }
+    .dates-check input { width: 20px; height: 20px; accent-color: var(--accent); }
+    .dates-check label { margin: 0; cursor: pointer; text-transform: none; font-size: 13px; color: var(--text); }
+    .date-row { display: block; width: 100%; text-align: left; background: transparent; border: none; border-bottom: 1px solid var(--border); padding: 10px 0; color: var(--text); font-family: var(--sans); cursor: pointer; }
+    .date-row:last-child { border-bottom: none; }
+    .date-line1 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-family: var(--mono); font-size: 12px; }
+    .date-when { color: var(--accent); }
+    .date-rel { color: var(--muted); white-space: nowrap; }
+    .date-title { font-size: 15px; margin-top: 2px; word-break: break-word; }
+    .date-sub { font-size: 12px; color: var(--muted); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dates-past > summary { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+    .dates-past[open] > summary { margin-bottom: 0.6rem; }
+
+    /* Wind */
+    .wind-tile { margin-bottom: 1rem; }
+    .precip-hour .ph-wind { font-family: var(--mono); font-size: 9px; color: var(--muted); margin-top: 3px; line-height: 1.3; }
+
     .empty-state { text-align: center; color: var(--muted); font-family: var(--mono); font-size: 12px; padding: 2rem 0; }
     .toast { position: fixed; bottom: calc(1.5rem + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%) translateY(10px); background: var(--surface2); border: 1px solid var(--border2); border-radius: 999px; padding: 9px 20px; font-family: var(--mono); font-size: 12px; color: var(--text); opacity: 0; transition: opacity 0.2s, transform 0.2s; pointer-events: none; white-space: nowrap; z-index: 400; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -240,7 +267,7 @@
 
 <div class="app-header">
   <div class="app-title">The MurDough Matrix</div>
-  <div class="tabs" id="tabs-container"></div>
+  <div class="tabs-wrap" id="tabs-wrap"><div class="tabs" id="tabs-container"></div></div>
 </div>
 
 <main id="main-content">
@@ -318,6 +345,27 @@
     </div>
   </div>
 
+
+  <!-- ══ DATES TAB ══ -->
+  <div class="panel" id="panel-dates">
+    <div class="card">
+      <button class="log-btn" style="margin-bottom:0" onclick="openDatesModal(null)">+ Add date</button>
+    </div>
+    <div class="card">
+      <div class="log-header">
+        <p class="section-label" style="margin:0">Upcoming</p>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="entry-count" id="dates-count">—</span>
+          <button class="refresh-btn" onclick="loadDates()">&#8635;</button>
+        </div>
+      </div>
+      <div id="dates-upcoming" class="entry-list"><div class="empty-state">Loading…</div></div>
+    </div>
+    <details class="card dates-past" id="dates-past-wrap">
+      <summary id="dates-past-summary">Past</summary>
+      <div id="dates-past" class="entry-list"></div>
+    </details>
+  </div>
 
   <!-- ══ MEDIA TAB ══ -->
   <div class="panel" id="panel-media">
@@ -437,6 +485,25 @@
 
 </main>
 
+<!-- Dates modal -->
+<div class="modal-backdrop" id="dates-modal">
+  <div class="modal">
+    <h3 id="dates-modal-title">Add date</h3>
+    <div class="modal-field"><label for="dates-title">Title</label><input type="text" id="dates-title" class="dates-input" maxlength="120" autocomplete="off"></div>
+    <div class="modal-field"><label for="dates-date">Date</label><input type="date" id="dates-date" class="dates-input"></div>
+    <div class="modal-field"><label for="dates-category">Category</label>
+      <select id="dates-category" class="dates-input"><option value=""></option><option>Birthday</option><option>Event</option><option>Due</option><option>Other</option></select></div>
+    <div class="modal-field"><label for="dates-time">Time of day (optional)</label><input type="time" id="dates-time" class="dates-input"></div>
+    <div class="modal-field"><label for="dates-notes">Notes</label><textarea id="dates-notes" class="dates-input" rows="3" maxlength="2000"></textarea></div>
+    <div class="modal-field dates-check"><input type="checkbox" id="dates-yearly"><label for="dates-yearly">Repeats every year</label></div>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="closeDatesModal()">Cancel</button>
+      <button class="modal-cancel" id="dates-delete-btn" style="color:var(--danger);border-color:var(--danger-border)" onclick="deleteDate()">Delete</button>
+      <button class="modal-save" id="dates-save-btn" onclick="saveDate()">Save</button>
+    </div>
+  </div>
+</div>
+
 <!-- Feeding modal -->
 <div class="modal-backdrop" id="feeding-modal">
   <div class="modal">
@@ -479,7 +546,7 @@
 
 <script>
 // ── Config ───────────────────────────────────────────────────
-const APP_VERSION    = 'v3.14';   // keep in step with CACHE in sw.js; shown in Settings and compared by the update check
+const APP_VERSION    = 'v3.15';   // keep in step with CACHE in sw.js; shown in Settings and compared by the update check
 const SB_URL         = 'https://bwazurshtrpqzatmkdkj.supabase.co';
 const SB_KEY         = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ3YXp1cnNodHJwcXphdG1rZGtqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk5MjMwMTMsImV4cCI6MjA5NTQ5OTAxM30.GLp4TEQ8geyczhNXzH8ZX3QcnAq32GntTgitXWcagdY';
 const BUCKET         = 'media';
@@ -502,7 +569,7 @@ async function initAuth() {
   supabaseClient.auth.onAuthStateChange((_event, session) => {
     const wasLoggedIn = !!authSession;
     authSession = session;
-    if (wasLoggedIn && !authSession) { resetProtectedFrames(); clearMediaState(); clearBPState(); } // logged out: clear Tracker/Budget embeds and the gallery
+    if (wasLoggedIn && !authSession) { resetProtectedFrames(); clearMediaState(); clearBPState(); clearDatesState(); } // logged out: clear Tracker/Budget embeds and the gallery
     // If we just logged out while sitting on a now-inaccessible protected tab, jump away.
     if (wasLoggedIn && !authSession && PROTECTED_TABS.includes(activeTab)) {
       switchTab(tabOrder.find(n => !hiddenTabs.includes(n) && !PROTECTED_TABS.includes(n)) || 'baby');
@@ -622,19 +689,23 @@ function showToast(msg, action) {
 }
 
 // ── Tab order & visibility (managed in Settings) ──────────────
-const DEFAULT_TAB_ORDER = ['baby','bp','media','commbadge','tracker','budget','weather','settings'];
-const TAB_LABELS = { baby:'Baby', bp:'BP', media:'Media', commbadge:'Video', tracker:'Tracker', budget:'Budget', weather:'Weather', settings:'Settings' };
-const LOAD_FNS   = { baby: () => refreshBaby(), weather: () => loadWeather(), bp: () => loadBP(), media: () => loadMedia(), commbadge: () => { if (!ensureFrameLoaded('commbadge-frame', syncCommBadgeSettings)) syncCommBadgeSettings(); watchVideoFrame(); }, tracker: () => ensureFrameLoaded('tracker-frame'), budget: () => ensureFrameLoaded('budget-frame'), settings: () => loadSettings() };
+const DEFAULT_TAB_ORDER = ['baby','bp','dates','media','commbadge','tracker','budget','weather','settings'];
+const TAB_LABELS = { baby:'Baby', bp:'BP', dates:'Dates', media:'Media', commbadge:'Video', tracker:'Tracker', budget:'Budget', weather:'Weather', settings:'Settings' };
+const LOAD_FNS   = { baby: () => refreshBaby(), weather: () => loadWeather(), bp: () => loadBP(), dates: () => loadDates(), media: () => loadMedia(), commbadge: () => { if (!ensureFrameLoaded('commbadge-frame', syncCommBadgeSettings)) syncCommBadgeSettings(); watchVideoFrame(); }, tracker: () => ensureFrameLoaded('tracker-frame'), budget: () => ensureFrameLoaded('budget-frame'), settings: () => loadSettings() };
 
 // Tabs that require a logged-in Supabase Auth session. Everything else is public.
-const PROTECTED_TABS = ['bp', 'media', 'budget', 'tracker'];
+const PROTECTED_TABS = ['bp', 'dates', 'media', 'budget', 'tracker'];
 let authSession = null; // Supabase Auth session, or null when logged out
 
 let tabOrder = lsGetArray('mmx_tab_order') || [...DEFAULT_TAB_ORDER];
 // Reconcile with defaults: drop unknown names (removed tabs) and duplicates, then append any new tabs
 // that aren't in a device's already-saved order, so new tabs always appear without resetting the order.
 tabOrder = tabOrder.filter((name, i) => DEFAULT_TAB_ORDER.includes(name) && tabOrder.indexOf(name) === i);
-DEFAULT_TAB_ORDER.forEach(name => { if (!tabOrder.includes(name)) tabOrder.push(name); });
+DEFAULT_TAB_ORDER.forEach(name => {
+  if (tabOrder.includes(name)) return;
+  const si = tabOrder.indexOf('settings');            // a new tab goes before Settings, which stays last
+  if (si >= 0) tabOrder.splice(si, 0, name); else tabOrder.push(name);
+});
 
 // Hidden tabs — per-device, via checkboxes in Settings. 'settings' can never be hidden.
 let hiddenTabs = (lsGetArray('mmx_hidden_tabs') || []).filter(n => n !== 'settings' && DEFAULT_TAB_ORDER.includes(n));
@@ -709,6 +780,7 @@ function syncCommBadgeSettings() {
 
 function renderTabs() {
   const container = getEl('tabs-container');
+  const prevScroll = container.scrollLeft;   // the rebuild below resets it, so keep it
   container.innerHTML = '';
   const visible = tabOrder.filter(name => !hiddenTabs.includes(name) && (!PROTECTED_TABS.includes(name) || authSession));
   visible.forEach(name => {
@@ -719,7 +791,27 @@ function renderTabs() {
     btn.addEventListener('click', () => switchTab(name));
     container.appendChild(btn);
   });
+  container.scrollLeft = prevScroll;
+  // Keep the active tab visible (clear of the edge fades) if it is off-screen.
+  const a = container.querySelector('.tab.active');
+  if (a) {
+    const cr = container.getBoundingClientRect(), ar = a.getBoundingClientRect(), m = 28;
+    if (ar.left < cr.left + m) container.scrollLeft -= (cr.left + m) - ar.left;
+    else if (ar.right > cr.right - m) container.scrollLeft += ar.right - (cr.right - m);
+  }
+  updateTabFades();
 }
+
+// Edge fades show only on a side that has more tabs hidden past it.
+function updateTabFades() {
+  const c = getEl('tabs-container'), w = getEl('tabs-wrap');
+  if (!c || !w) return;
+  w.classList.toggle('fade-l', c.scrollLeft > 2);
+  w.classList.toggle('fade-r', c.scrollLeft + c.clientWidth < c.scrollWidth - 2);
+}
+getEl('tabs-container').addEventListener('scroll', updateTabFades, { passive: true });
+window.addEventListener('resize', updateTabFades);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateTabFades);
 
 function renderTabVisibilityList() {
   const el = getEl('tab-visibility-list');
@@ -1254,6 +1346,177 @@ async function deleteBP(id) {
     allBP=allBP.filter(r=>r.id!==id); renderBP(allBP); drawBPChart(allBP); showToast('Reading deleted');
   } catch (err) { showToast('Delete failed'); }
 }
+// ── Dates (login-only list of upcoming dates) ─────────────────
+// Table mmx_dates: id, title, date (YYYY-MM-DD), category, time_of_day (HH:MM:SS or null), notes,
+// repeats_yearly, created_at. All date maths uses local date parts (never toISOString()).
+let datesRows = [], datesReqId = 0, datesSaving = false, editingDate = null;
+const DATES_UPCOMING_LIMIT = 20;
+const DATES_PAGE = 1000;
+
+const isLeapYear = y => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+// Month/day in a given year; Feb 29 falls back to Feb 28 in a non-leap year.
+function dateInYear(y, m, d) {
+  if (m === 2 && d === 29 && !isLeapYear(y)) d = 28;
+  return `${y}-${pad(m)}-${pad(d)}`;
+}
+// The date an entry is next shown on (or last was, for a one-off that has gone by).
+function dateOccurrence(row, todayS) {
+  const [y, m, d] = row.date.split('-').map(Number);
+  if (!row.repeats_yearly) return row.date;
+  let Y = Math.max(+todayS.slice(0, 4), y);
+  let occ = dateInYear(Y, m, d);
+  if (occ < todayS) occ = dateInYear(Y + 1, m, d);
+  return occ;
+}
+function dayDiff(fromS, toS) {
+  const a = fromS.split('-').map(Number), b = toS.split('-').map(Number);
+  return Math.round((Date.UTC(b[0], b[1] - 1, b[2]) - Date.UTC(a[0], a[1] - 1, a[2])) / 86400000);
+}
+function dateRelLabel(n) {
+  if (n === 0) return 'Today';
+  if (n === 1) return 'Tomorrow';
+  if (n === -1) return 'Yesterday';
+  return n > 0 ? `in ${n} days` : `${-n} days ago`;
+}
+function fmtDateShort(s, todayS) {
+  const [y, m, d] = s.split('-').map(Number);
+  const opts = { weekday: 'short', month: 'short', day: 'numeric' };
+  if (String(y) !== todayS.slice(0, 4)) opts.year = 'numeric';
+  return new Date(y, m - 1, d).toLocaleDateString(undefined, opts);
+}
+function fmtTimeOfDay(t) {   // 'HH:MM[:SS]' -> '3:30pm'
+  if (!t) return '';
+  const [hh, mm] = t.split(':'); const h = parseInt(hh, 10);
+  return `${h % 12 || 12}:${mm}${h >= 12 ? 'pm' : 'am'}`;
+}
+
+function clearDatesState() {
+  datesReqId++;
+  datesRows = []; editingDate = null; datesSaving = false;
+  getEl('dates-modal').classList.remove('open');
+  getEl('dates-upcoming').innerHTML = '<div class="empty-state">Loading…</div>';
+  getEl('dates-past').innerHTML = '';
+  getEl('dates-past-summary').textContent = 'Past';
+  getEl('dates-count').textContent = '—';
+}
+
+async function loadDates() {
+  if (!authSession) return;
+  const req = ++datesReqId;
+  try {
+    const rows = await fetchAll('mmx_dates?order=date.asc,id.asc', DATES_PAGE);
+    if (req !== datesReqId) return;
+    datesRows = rows;
+    renderDates();
+  } catch (err) {
+    if (req !== datesReqId) return;
+    console.error('loadDates failed:', err);
+    datesRows = [];
+    getEl('dates-count').textContent = '—';
+    getEl('dates-past').innerHTML = '';
+    getEl('dates-past-summary').textContent = 'Past';
+    getEl('dates-upcoming').innerHTML = '<div class="empty-state">Could not load dates.<br>If this is new, the database table may not be set up yet.</div>';
+  }
+}
+
+function dateRowHtml(row, occ, todayS) {
+  const when = fmtDateShort(occ, todayS) + (row.time_of_day ? ' · ' + fmtTimeOfDay(row.time_of_day) : '');
+  const sub = [row.category, row.repeats_yearly ? '↻ yearly' : '', row.notes].filter(Boolean).join(' · ');
+  return `<button type="button" class="date-row" data-id="${Number(row.id)}">
+    <div class="date-line1"><span class="date-when">${escapeHtml(when)}</span><span class="date-rel">${escapeHtml(dateRelLabel(dayDiff(todayS, occ)))}</span></div>
+    <div class="date-title">${escapeHtml(row.title)}</div>
+    ${sub ? `<div class="date-sub">${escapeHtml(sub)}</div>` : ''}
+  </button>`;
+}
+
+function renderDates() {
+  const todayS = dateStr();
+  const items = datesRows.map(r => ({ row: r, occ: dateOccurrence(r, todayS) }));
+  // Soonest first by date, then time (untimed first within a day), then id.
+  const byTime = (a, b) => (a.row.time_of_day || '').localeCompare(b.row.time_of_day || '') || a.row.id - b.row.id;
+  const upcoming = items.filter(x => x.occ >= todayS)
+    .sort((a, b) => a.occ.localeCompare(b.occ) || byTime(a, b))
+    .slice(0, DATES_UPCOMING_LIMIT);
+  const past = items.filter(x => x.occ < todayS)   // only one-offs can be here; most recent first
+    .sort((a, b) => b.occ.localeCompare(a.occ) || byTime(b, a));
+  getEl('dates-count').textContent = upcoming.length + (upcoming.length === 1 ? ' date' : ' dates');
+  getEl('dates-upcoming').innerHTML = upcoming.length
+    ? upcoming.map(x => dateRowHtml(x.row, x.occ, todayS)).join('')
+    : '<div class="empty-state">No upcoming dates</div>';
+  getEl('dates-past-summary').textContent = 'Past (' + past.length + ')';
+  getEl('dates-past').innerHTML = past.length
+    ? past.map(x => dateRowHtml(x.row, x.occ, todayS)).join('')
+    : '<div class="empty-state">Nothing in the past</div>';
+}
+
+function openDatesModal(id) {
+  const row = id == null ? null : datesRows.find(r => r.id === id);
+  if (id != null && !row) return;
+  editingDate = row;
+  getEl('dates-modal-title').textContent = row ? 'Edit date' : 'Add date';
+  getEl('dates-title').value    = row ? row.title : '';
+  getEl('dates-date').value     = row ? row.date : dateStr();
+  getEl('dates-category').value = row?.category || '';
+  getEl('dates-time').value     = row?.time_of_day ? row.time_of_day.slice(0, 5) : '';
+  getEl('dates-notes').value    = row?.notes || '';
+  getEl('dates-yearly').checked = row ? !!row.repeats_yearly : false;
+  getEl('dates-delete-btn').style.display = row ? '' : 'none';
+  getEl('dates-modal').classList.add('open');
+}
+function closeDatesModal() { getEl('dates-modal').classList.remove('open'); editingDate = null; }
+
+async function saveDate() {
+  if (datesSaving) return;
+  const title = getEl('dates-title').value.trim();
+  const date  = getEl('dates-date').value;
+  const time  = getEl('dates-time').value;
+  if (!title) { showToast('Enter a title'); return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || isNaN(new Date(date + 'T00:00:00'))) { showToast('Enter a valid date'); return; }
+  const payload = {
+    title, date,
+    category: getEl('dates-category').value || null,
+    time_of_day: /^\d{2}:\d{2}$/.test(time) ? time + ':00' : null,
+    notes: getEl('dates-notes').value.trim() || null,
+    repeats_yearly: getEl('dates-yearly').checked
+  };
+  datesSaving = true; getEl('dates-save-btn').disabled = true;
+  try {
+    if (editingDate) {
+      // An RLS update that changes zero rows returns no error, so ask for the row back and check it.
+      const out = await sbFetch(`mmx_dates?id=eq.${Number(editingDate.id)}`, { method:'PATCH', prefer:'return=representation', body:JSON.stringify(payload) });
+      if (!out || !out.length) throw new Error('No row updated');
+    } else {
+      await sbFetch('mmx_dates', { method:'POST', prefer:'return=minimal', body:JSON.stringify(payload) });
+    }
+    const wasEdit = !!editingDate;
+    closeDatesModal();
+    await loadDates();
+    showToast(wasEdit ? 'Date updated' : 'Date saved');
+  } catch (err) { console.error('saveDate failed:', err); showToast('Could not save'); }
+  finally { datesSaving = false; getEl('dates-save-btn').disabled = false; }
+}
+
+async function deleteDate() {
+  if (!editingDate || datesSaving) return;
+  if (!confirm('Delete this date?')) return;
+  const id = Number(editingDate.id);
+  datesSaving = true;
+  try {
+    const out = await sbFetch(`mmx_dates?id=eq.${id}`, { method:'DELETE', prefer:'return=representation' });
+    if (!out || !out.length) throw new Error('No row deleted');
+    datesReqId++;   // a load started before this delete must not bring the row back
+    datesRows = datesRows.filter(r => r.id !== id);
+    closeDatesModal(); renderDates(); showToast('Date deleted');
+  } catch (err) { console.error('deleteDate failed:', err); showToast('Delete failed'); }
+  finally { datesSaving = false; }
+}
+
+// Tap an entry (Upcoming or Past) to open it; ticking Birthday ticks "Repeats every year" by default.
+['dates-upcoming', 'dates-past'].forEach(id => getEl(id).addEventListener('click', e => {
+  const b = e.target.closest('.date-row'); if (b) openDatesModal(Number(b.dataset.id));
+}));
+getEl('dates-category').addEventListener('change', e => { if (e.target.value === 'Birthday') getEl('dates-yearly').checked = true; });
+
 // ── Media ─────────────────────────────────────────────────────
 // Files live in the private `media` bucket (login required): originals at the top level,
 // small JPEG thumbnails in thumbs/. New names are <captureMs>_<random>.<ext>; older uploads are
@@ -1703,10 +1966,21 @@ async function wxObservations(stationIds, startIso) {
         const v = f.properties?.temperature?.value;
         if (v != null && v > maxC) maxC = v;
       }
-      return { tempC: t, dewC: o.dewpoint?.value ?? null, maxC };
+      return { tempC: t, dewC: o.dewpoint?.value ?? null, maxC,
+               windKmh: o.windSpeed?.value ?? null, windDeg: o.windDirection?.value ?? null, gustKmh: o.windGust?.value ?? null };
     } catch (e) { console.error('Observation fetch failed for', id, e); }
   }
   return null;
+}
+
+// Wind helpers. Station values are km/h and degrees; hourly forecast values are strings like "5 to 10 mph" and "NW".
+const WX_COMPASS = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+const wxCompass = deg => WX_COMPASS[Math.round((((deg % 360) + 360) % 360) / 22.5) % 16];
+const kmhToMph  = k => Math.round(k / 1.609344);
+// "5 to 10 mph" -> "5-10", "10 mph" -> "10", anything else -> ''
+function wxSpeedNum(str) {
+  const m = /(\d+)(?:\s*to\s*(\d+))?/.exec(String(str || ''));
+  return m ? (m[2] ? m[1] + '-' + m[2] : m[1]) : '';
 }
 
 // "2026-10-26T15:00:00-04:00" → { str:'-04:00', min:-240 }
@@ -1764,6 +2038,14 @@ async function wxBuild() {
   const highVal  = (fcHigh != null && obsHigh != null) ? Math.max(fcHigh, obsHigh) : (fcHigh ?? obsHigh);
   const nightP   = periods.find(p => !p.isDaytime);
 
+  // Wind tile: live station values, falling back to the hourly forecast per value; gusts are station-only.
+  const fcSpd = wxSpeedNum(current.windSpeed);
+  const wind = {
+    speed: (obs && obs.windKmh != null) ? kmhToMph(obs.windKmh) + ' mph' : (fcSpd ? fcSpd + ' mph' : ''),
+    dir:   (obs && obs.windDeg != null) ? wxCompass(obs.windDeg) : (current.windDirection || ''),
+    gust:  (obs && obs.gustKmh != null && kmhToMph(obs.gustKmh) > 0) ? kmhToMph(obs.gustKmh) : null
+  };
+
   // Day/night pairs for the forecast list; a leading night period gets an empty day cell.
   const slim = p => ({ name: p.name, temperature: p.temperature, shortForecast: p.shortForecast });
   const rows = [];
@@ -1781,9 +2063,11 @@ async function wxBuild() {
     dewPoint,
     high: highVal != null ? highVal + '°F' : '—',
     low:  nightP ? nightP.temperature + '°F' : '—',
+    wind,
     next6: hourly.slice(0, 6).map(h => {
       const v = h.probabilityOfPrecipitation?.value;
-      return { time: fmt12time(h.startTime.slice(0, 19).replace('T', ' ')), precip: v == null ? '—' : v + '%' };
+      return { time: fmt12time(h.startTime.slice(0, 19).replace('T', ' ')), precip: v == null ? '—' : v + '%',
+               wind: [wxSpeedNum(h.windSpeed), h.windDirection || ''].filter(Boolean).join(' ') };
     }),
     rows,
     updated: fmt12time(today + ' ' + locNow.slice(11, 19))   // fetch time, at the location
@@ -1791,6 +2075,10 @@ async function wxBuild() {
 }
 
 function renderWeather(d, note) {
+  // Cached results from before v3.15 have no wind fields: show "—" rather than throw.
+  const w = (d && d.wind) || {};
+  const windMain = [w.speed, w.dir].filter(Boolean).join(' ') || '—';
+  const windText = windMain + (windMain !== '—' && w.gust != null ? ' · gusts ' + w.gust : '');
   const cell = p => p
     ? `<div class="forecast-cell"><div class="fc-label">${escHtml(p.name)}</div><div class="fc-temp">${escHtml(p.temperature)}°F</div><div class="fc-desc">${escHtml(p.shortForecast)}</div></div>`
     : '<div></div>';
@@ -1801,9 +2089,10 @@ function renderWeather(d, note) {
       <div class="weather-cell"><div class="w-val">${escHtml(d.high)}</div><div class="w-lbl">Today's High</div></div>
       <div class="weather-cell"><div class="w-val">${escHtml(d.low)}</div><div class="w-lbl">Tonight's Low</div></div>
     </div>
-    <p class="section-label" style="margin-bottom:0.5rem">Precip chance — next 6 hours</p>
+    <div class="weather-cell wind-tile"><div class="w-val">${escHtml(windText)}</div><div class="w-lbl">Wind</div></div>
+    <p class="section-label" style="margin-bottom:0.5rem">Precip chance &amp; wind (mph) — next 6 hours</p>
     <div class="precip-hours">
-      ${d.next6.map(h => `<div class="precip-hour"><div class="ph-time">${escHtml(h.time)}</div><div class="ph-val">${escHtml(h.precip)}</div></div>`).join('')}
+      ${d.next6.map(h => `<div class="precip-hour"><div class="ph-time">${escHtml(h.time)}</div><div class="ph-val">${escHtml(h.precip)}</div><div class="ph-wind">${escHtml(h.wind || '—')}</div></div>`).join('')}
     </div>
     <div class="weather-updated">${note ? escHtml(note) : 'Updated ' + escHtml(d.updated)}</div>
     <p class="section-label" style="margin-bottom:0.25rem">7-day forecast</p>
