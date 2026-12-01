@@ -1,6 +1,6 @@
 // Cache name is tied to the app version — bump this with every build so
 // devices automatically drop the old cache and fetch fresh files.
-const CACHE = 'murdough-matrix-v3.15';
+const CACHE = 'murdough-matrix-v3.16';
 const ASSETS = ['/murdough-matrix/', '/murdough-matrix/index.html', '/murdough-matrix/manifest.json'];
 // Excel export library (CDN). Cached so the export works offline; best-effort so a CDN
 // hiccup can never block a service-worker install.
@@ -32,6 +32,9 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   if (e.request.url.includes('supabase.co')) return;
+  // The Tracker is a separate Vite build with hashed files: always go to the network so a
+  // device never serves a stale Tracker page that points at files that no longer exist.
+  if (new URL(e.request.url).pathname.startsWith('/murdough-matrix/tracker/')) return;
   // For index.html: network-first so updates are picked up immediately on refresh.
   if (e.request.url.endsWith('/murdough-matrix/') || e.request.url.endsWith('/index.html')) {
     e.respondWith(
