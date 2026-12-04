@@ -1,7 +1,9 @@
 // Cache name is tied to the app version — bump this with every build so
 // devices automatically drop the old cache and fetch fresh files.
-const CACHE = 'murdough-matrix-v3.16';
-const ASSETS = ['/murdough-matrix/', '/murdough-matrix/index.html', '/murdough-matrix/manifest.json'];
+const CACHE = 'murdough-matrix-v4.0';
+const ASSETS = ['/murdough-matrix/', '/murdough-matrix/index.html', '/murdough-matrix/manifest.json',
+  ...['core', 'baby', 'bp', 'dates', 'media', 'weather', 'settings'].map(n => `/murdough-matrix/css/${n}.css`),
+  ...['core', 'baby', 'bp', 'dates', 'media', 'weather', 'settings', 'init'].map(n => `/murdough-matrix/js/${n}.js`)];
 // Excel export library (CDN). Cached so the export works offline; best-effort so a CDN
 // hiccup can never block a service-worker install.
 const XLSX_URL = 'https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js';
@@ -35,8 +37,11 @@ self.addEventListener('fetch', e => {
   // The Tracker is a separate Vite build with hashed files: always go to the network so a
   // device never serves a stale Tracker page that points at files that no longer exist.
   if (new URL(e.request.url).pathname.startsWith('/murdough-matrix/tracker/')) return;
-  // For index.html: network-first so updates are picked up immediately on refresh.
-  if (e.request.url.endsWith('/murdough-matrix/') || e.request.url.endsWith('/index.html')) {
+  // For index.html and the app's own js/ and css/ files: network-first so updates are picked up
+  // immediately on refresh, and a device never pairs a new index.html with stale tab code.
+  const path = new URL(e.request.url).pathname;
+  if (e.request.url.endsWith('/murdough-matrix/') || e.request.url.endsWith('/index.html') ||
+      path.startsWith('/murdough-matrix/js/') || path.startsWith('/murdough-matrix/css/')) {
     e.respondWith(
       fetch(e.request)
         .then(res => {

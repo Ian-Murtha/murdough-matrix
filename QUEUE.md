@@ -1,7 +1,7 @@
 # Build Queue
 
 ## v4.0: Split index.html into a core JS/CSS file plus one file per tab
-- **Status:** ready
+- **Status:** done
 - **Goal:** Break the 2,530-line `index.html` into smaller, focused files (a core JS/CSS file plus one file per tab). Each change then touches less code, diffs are cleaner, and shared dependencies are explicit. Pure move: no behaviour changes.
 - **Agreed approach:**
   - **Plain classic `<script src>` tags, no build step** (option 1). Functions stay global, so the existing inline `onclick` handlers keep working unchanged.

@@ -1,0 +1,23 @@
+/* The MurDough Matrix — Weather tab. */
+
+/* Weather */
+.weather-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1rem; }
+.weather-cell { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 12px; text-align: center; }
+.weather-cell .w-val { font-family: var(--mono); font-size: 22px; font-weight: 500; color: var(--blue); }
+.weather-cell .w-lbl { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 3px; }
+.precip-hours { display: flex; gap: 4px; margin-bottom: 1rem; }
+.precip-hour { flex: 1; min-width: 0; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 8px 2px; text-align: center; }
+.precip-hour .ph-time { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-bottom: 4px; }
+.precip-hour .ph-val  { font-family: var(--mono); font-size: 14px; color: var(--blue); }
+.weather-updated { font-family: var(--mono); font-size: 10px; color: var(--muted); text-align: right; margin-bottom: 1rem; }
+.weather-error { font-family: var(--mono); font-size: 12px; color: var(--muted); text-align: center; padding: 1.5rem 0; }
+.forecast-day-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.forecast-day-row:last-child { border-bottom: none; }
+.forecast-cell { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 8px 10px; }
+.forecast-cell .fc-label { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-bottom: 2px; }
+.forecast-cell .fc-temp  { font-family: var(--mono); font-size: 14px; color: var(--text); font-weight: 600; }
+.forecast-cell .fc-desc  { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+
+/* Wind */
+.wind-tile { margin-bottom: 1rem; }
+.precip-hour .ph-wind { font-family: var(--mono); font-size: 9px; color: var(--muted); margin-top: 3px; line-height: 1.3; }
