@@ -39,9 +39,9 @@
     1. On a phone on v3.16, tapping **Update** in Settings moves it to v4.0 and returns to Settings.
     2. After that, opening the app in airplane mode renders every tab.
 
-## Codebase map + chat-only queue process
+## Codebase map + simple discuss → build process
 - **Status:** ready
-- **Goal:** (1) Let Claude go straight to the right file for each request and keep the cross-file rules in mind. (2) Switch the discuss → queue → build process to chat-only specs, so no queue file lives in the repo and chats never conflict over `QUEUE.md`.
+- **Goal:** (1) Let Claude go straight to the right file for each request and keep the cross-file rules in mind. (2) Replace the queue process with a plain discuss → build process: no queue file, no slash commands, and still no coding during discussion.
 - **Agreed approach:**
   - **Part 1: codebase map.** Add a short `## Codebase map` section at the top of `CLAUDE.md`, above the Working Agreement, of about 25 lines with no long prose. It covers:
     - **Files:** one line each for `index.html` (markup, CDN scripts, inline `APP_VERSION`, CSS/JS includes), `js/core.js`, each `js/<tab>.js`, `js/init.js`, `css/core.css` and `css/<tab>.css`, `sw.js`, `manifest.json`, `.github/workflows/pages.yml`, and `tracker/` (a separate Vite/React app built by the workflow). Note that the Video (CommBadge), Tracker and Budget tabs are iframes.
@@ -49,20 +49,28 @@
     - **Version bump rule:** every app change bumps `APP_VERSION` (inline in `index.html`; it must stay there because the update check reads it from that file) and `CACHE` in `sw.js` together.
     - **Adding a new tab or file:** add it to the `<link>`/`<script>` tags in `index.html` (keeping the order), to `ASSETS` in `sw.js`, and, for a new top-level folder, to the copy step in `pages.yml`. A new tab also needs `DEFAULT_TAB_ORDER`, `TAB_LABELS`, `LOAD_FNS` and, if login-only, `PROTECTED_TABS` in `core.js`.
     - **Testing:** no automated tests for the main app; the user runs a Functional Test after each update.
-  - **Part 2: chat-only queue.** Update the Working Agreement in `CLAUDE.md`:
-    - Phase 1: "The only file you may edit is QUEUE.md, and only when I run /queue" becomes "Do not edit any files during discussion."
-    - Queueing: `/queue` posts the agreed spec **in the chat** (same headings: title, status `ready`, goal, agreed approach, files likely touched, acceptance criteria) and writes no file. Several specs in one chat are numbered. Do not start implementing.
-    - Build: `/build-queue` (or "build the queue") builds every `ready` spec from this chat, in order, following the agreed approach exactly. After each spec: run the tests or linter if the project has them, make one git commit, and report the spec as `done` in the chat.
-    - Unchanged: stop and ask if the agreed approach won't work, the General section, and the summary at the end.
-    - Add the habit: discuss, queue and build in the same chat, and build soon after queueing.
-  - **`.claude/commands/queue.md`:** post the entry in the reply instead of appending to `QUEUE.md`. Keep the format, the "say what's undecided instead" rule and "do not start implementing". Show the count of `ready` specs in this chat. Edit no files.
-  - **`.claude/commands/build-queue.md`:** read `ready` specs from this conversation instead of `QUEUE.md`. If none can be found (for example after a long chat was summarized), say so and ask the user to run `/queue` again. Report each spec `done` in the chat instead of editing a file. Keep one commit per spec, the stop-and-explain rule and the final summary.
-  - **`QUEUE.md`:** delete it as the last step of this build (one-time bootstrap: this entry is the last one to use the file).
-  - **Ruled out:** a shared `QUEUE.md` across chats; per-entry spec files (`specs/`); a temporary per-chat `QUEUE.md`; keeping a history or change log of specs in the repo; automated smoke tests; splitting files further.
+  - **Part 2: Working Agreement rewrite** in `CLAUDE.md`:
+    - **Discuss (default):** do not write, edit or delete any files during discussion. Respond with options, trade-offs, risks and questions, reading code as needed so suggestions fit it. Keep proposals concrete (which files change and roughly how). Wait for the user to decide; do not assume agreement. Ask if a request is ambiguous. (Same as the current Phase 1, minus the QUEUE.md exception.)
+    - **Build (only on command):** start only when the user says "build" (or a clear equivalent such as "build it" or "go ahead"). Build everything agreed in this chat.
+      - First post a short recap (3–6 bullets) of what will be built, then go straight to building without waiting for confirmation (choice A).
+      - Follow the agreed approach exactly; if it won't work, stop and say so instead of improvising.
+      - After each change: run tests or linter if the project has them, then make one git commit per change with a clear message.
+      - Finish with a summary per change and anything the user should review.
+    - **General:** unchanged (small, focused changes; no unrelated refactors; match existing style).
+    - Remove every mention of the queue, `QUEUE.md`, `/queue` and `/build-queue`.
+  - **Delete** `.claude/commands/queue.md` and `.claude/commands/build-queue.md` (no slash commands). As the final step of this build, delete `QUEUE.md`: this entry is the last one to use it.
+  - **Ruled out:**
+    - Any queue: shared, per chat, temporary, chat-only specs, or `specs/` files.
+    - Keeping a spec history or change log in the repo.
+    - A `/build` or any other slash command.
+    - Waiting for a "go" after the recap.
+    - Relying on plan mode instead of the `CLAUDE.md` rule (it stays optional for the user).
+    - Automated smoke tests.
+    - Splitting files further.
   - No app version bump: no deployed file changes.
-- **Files likely touched:** `CLAUDE.md`, `.claude/commands/queue.md`, `.claude/commands/build-queue.md`, `QUEUE.md` (deleted)
+- **Files likely touched:** `CLAUDE.md`, `.claude/commands/queue.md` (deleted), `.claude/commands/build-queue.md` (deleted), `QUEUE.md` (deleted)
 - **Acceptance criteria:**
   - `CLAUDE.md` starts with a `## Codebase map` section of about 25 lines covering the files, load order, version bump rule, new-file/new-tab steps and testing note. Every file and identifier it names exists in the repo with that name.
-  - The Working Agreement and both command files describe the chat-only process, and nothing in them refers to `QUEUE.md` any more.
-  - `QUEUE.md` is deleted from the repo.
+  - The Working Agreement describes discuss → "build" with a recap and no wait, and has no mention of a queue or slash commands.
+  - `.claude/commands/queue.md`, `.claude/commands/build-queue.md` and `QUEUE.md` are deleted.
   - No app files (`index.html`, `js/`, `css/`, `sw.js`, `pages.yml`, `tracker/`) are changed.
