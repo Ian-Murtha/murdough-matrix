@@ -1,9 +1,10 @@
 // Cache name is tied to the app version — bump this with every build so
 // devices automatically drop the old cache and fetch fresh files.
-const CACHE = 'murdough-matrix-v4.0';
+const CACHE = 'murdough-matrix-v4.1';
 const ASSETS = ['/murdough-matrix/', '/murdough-matrix/index.html', '/murdough-matrix/manifest.json',
   ...['core', 'baby', 'bp', 'dates', 'media', 'weather', 'settings'].map(n => `/murdough-matrix/css/${n}.css`),
-  ...['core', 'baby', 'bp', 'dates', 'media', 'weather', 'settings', 'init'].map(n => `/murdough-matrix/js/${n}.js`)];
+  ...['core', 'baby', 'bp', 'dates', 'media', 'weather', 'settings', 'init'].map(n => `/murdough-matrix/js/${n}.js`),
+  ...['icon-192', 'icon-512', 'icon-maskable-192', 'icon-maskable-512', 'apple-touch-icon'].map(n => `/murdough-matrix/icons/${n}.png`)];
 // Excel export library (CDN). Cached so the export works offline; best-effort so a CDN
 // hiccup can never block a service-worker install.
 const XLSX_URL = 'https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js';
