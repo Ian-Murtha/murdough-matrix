@@ -38,3 +38,24 @@
   - Functional Test extra checks (update path):
     1. On a phone on v3.16, tapping **Update** in Settings moves it to v4.0 and returns to Settings.
     2. After that, opening the app in airplane mode renders every tab.
+
+## Add a short codebase map to CLAUDE.md
+- **Status:** ready
+- **Goal:** Let Claude go straight to the right file for each request, and not forget the cross-file rules (load order, version bump, new-file steps). This saves context on every request.
+- **Agreed approach:**
+  - Add a short `## Codebase map` section at the top of `CLAUDE.md`, above the Working Agreement. Aim for about 25 lines, with no long prose.
+  - It covers:
+    - **Files:** one line each for `index.html` (markup, CDN scripts, inline `APP_VERSION`, CSS/JS includes), `js/core.js`, each `js/<tab>.js`, `js/init.js`, `css/core.css` and `css/<tab>.css`, `sw.js`, `manifest.json`, `.github/workflows/pages.yml`, and `tracker/` (a separate Vite/React app built by the workflow). Note that the Video (CommBadge), Tracker and Budget tabs are iframes.
+    - **Script load order:** `core.js` → tab files → `init.js` (last). Plain classic scripts with shared globals; no ES modules, because the inline `onclick` handlers rely on globals. Code that runs at load time may only use things from `core.js` or its own file.
+    - **Version bump rule:** every app change bumps `APP_VERSION` (inline in `index.html`; it must stay there because the update check reads it from that file) and `CACHE` in `sw.js` together.
+    - **Adding a new tab or file:** add it to the `<link>`/`<script>` tags in `index.html` (keeping the order), to `ASSETS` in `sw.js`, and, for a new top-level folder, to the copy step in `pages.yml`. A new tab also needs `DEFAULT_TAB_ORDER`, `TAB_LABELS`, `LOAD_FNS` and, if login-only, `PROTECTED_TABS` in `core.js`.
+    - **Testing:** no automated tests for the main app; the user runs a Functional Test after each update.
+  - The existing Working Agreement text stays unchanged.
+  - No app version bump: `CLAUDE.md` is not deployed, and no app file changes.
+  - **Ruled out:** automated smoke tests (only if hand-found breakages start happening); splitting files further.
+- **Files likely touched:** `CLAUDE.md`
+- **Acceptance criteria:**
+  - `CLAUDE.md` starts with a `## Codebase map` section of about 25 lines that covers the files, load order, version bump rule, new-file/new-tab steps and testing note above.
+  - Every file and identifier it names exists in the repo with that name.
+  - The Working Agreement section is unchanged.
+  - No other files are changed apart from `QUEUE.md`.
