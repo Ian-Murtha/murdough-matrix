@@ -37,6 +37,8 @@ jobs:
           mkdir _site
           cp index.html sw.js manifest.json _site/
           cp -r icons _site/icons
+          cp -r js _site/js
+          cp -r css _site/css
           cp -r tracker/dist _site/tracker
 
       - uses: actions/configure-pages@v5

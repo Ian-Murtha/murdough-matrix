@@ -1,0 +1,38 @@
+/* The MurDough Matrix — Baby tab. */
+
+/* Last entry bar */
+.baby-date-header { font-size: 15px; font-weight: 600; text-align: center; color: var(--text); font-family: var(--mono); letter-spacing: 0.02em; line-height: 1.5; }
+.note-row { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.note-text { flex: 1; font-size: 13px; color: var(--text); line-height: 1.4; word-break: break-word; }
+.note-text.empty { color: var(--muted); font-style: italic; font-size: 12px; }
+.note-input { flex: 1; background: transparent; border: none; outline: none; color: var(--text); font-family: var(--sans); font-size: 13px; line-height: 1.4; resize: none; min-height: 20px; max-height: 80px; padding: 0; }
+.note-input::placeholder { color: var(--muted); font-style: italic; }
+.note-edit-btn { flex-shrink: 0; background: transparent; border: 1px solid var(--border); border-radius: var(--r-sm); color: var(--muted); font-family: var(--mono); font-size: 11px; padding: 4px 10px; cursor: pointer; transition: color 0.15s, border-color 0.15s; white-space: nowrap; }
+.note-edit-btn:hover { color: var(--accent); border-color: var(--accent-border); }
+.note-saving { font-family: var(--mono); font-size: 10px; color: var(--muted); flex-shrink: 0; }
+.last-events-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 11px; color: var(--muted); flex-wrap: wrap; }
+.last-events-row strong { color: var(--text); font-weight: 500; }
+.feed-ago { color: var(--accent); }
+.feed-ago.warn { color: var(--warn); }
+.baby-btn-row { display: flex; gap: 8px; margin-bottom: 0.6rem; }
+.baby-btn-row:last-child { margin-bottom: 0; }
+.baby-action-btn { flex: 1; padding: 13px 8px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r-sm); color: var(--text); font-family: var(--mono); font-size: 13px; font-weight: 500; cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s; -webkit-tap-highlight-color: transparent; }
+.baby-action-btn:active { transform: scale(0.98); }
+.baby-action-btn.on { background: var(--accent-dim); border-color: var(--accent-border); color: var(--accent); }
+
+/* 24H totals */
+.ml-total-card { position: relative; overflow: hidden; background: var(--surface2); border: 1px solid var(--accent-border); border-radius: var(--r-sm); padding: 0.875rem; text-align: center; margin-bottom: 0.75rem; }
+.ml-total-card .ml-fill { position: absolute; inset: 0; width: 0%; background: var(--accent-dim); transition: width 0.4s ease; z-index: 0; }
+.ml-total-card .ml-num, .ml-total-card .ml-lbl { position: relative; z-index: 1; }
+.ml-total-card .ml-num { font-family: var(--mono); font-size: 28px; font-weight: 500; color: var(--accent); }
+.ml-total-card .ml-lbl { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+.review-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-family: var(--mono); font-size: 11px; }
+.review-table th { text-align: left; color: var(--muted); font-weight: 500; padding: 4px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.review-table td { padding: 5px 6px; border-bottom: 1px solid var(--border); color: var(--text); white-space: nowrap; }
+.review-table tr:last-child td { border-bottom: none; }
+.review-table .diff-pos { color: var(--green); }
+.review-table .diff-neg { color: var(--danger); }
+.summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.summary-cell { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 8px 4px; text-align: center; }
+.summary-cell .num { font-family: var(--mono); font-size: 20px; font-weight: 500; color: var(--accent); }
+.summary-cell .lbl { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.05em; margin-top: 2px; }
